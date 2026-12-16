@@ -152,6 +152,49 @@ function seoShellAndCsv(): Plugin {
   };
 }
 
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+/** Turns "21 November 2026" into "2026-11-21". */
+function isoDate(label: string): string {
+  const m = /^(\d{1,2}) ([A-Za-z]+) (\d{4})$/.exec(label.trim());
+  const month = m ? MONTHS.indexOf(m[2]) : -1;
+  if (!m || month < 0) {
+    throw new Error(`DATA_UPDATED is not in "D Month YYYY" form: ${label}`);
+  }
+  return `${m[3]}-${String(month + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+}
+
+/**
+ * Writes dist/sitemap.xml at build time with lastmod set from DATA_UPDATED,
+ * so the sitemap date follows each data update. public/sitemap.xml is the fallback.
+ */
+function sitemapLastmod(): Plugin {
+  return {
+    name: "sitemap-lastmod",
+    closeBundle() {
+      const lastmod = isoDate(DATA_UPDATED);
+      const xml = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        "  <url>",
+        "    <loc>https://whofunds.nz/</loc>",
+        `    <lastmod>${lastmod}</lastmod>`,
+        "    <changefreq>weekly</changefreq>",
+        "    <priority>1.0</priority>",
+        "  </url>",
+        "</urlset>",
+        "",
+      ].join("\n");
+      const outDir = path.resolve("dist");
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.join(outDir, "sitemap.xml"), xml);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [publicDonations(), seoShellAndCsv(), react()],
+  plugins: [publicDonations(), seoShellAndCsv(), sitemapLastmod(), react()],
 });
