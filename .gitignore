@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Browser-saved Commission pages used by scripts/parse_donations.py
+raw/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
