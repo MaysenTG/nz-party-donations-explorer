@@ -10,12 +10,12 @@ export type ElectionCycle = {
   /** Inclusive start: day after the previous general election. */
   cycleStartIso: string;
   cycleEndIso: string;
-  /** Party family that led the government formed after the election. Null if not yet held. */
+  /** Party family that led the government formed after the election. Null until a government is formed. */
   winnerFamily: PartyFamily | null;
   winnerLabel: string;
   /** Short description of the government / coalition that took office. */
   government: string;
-  /** True while the election has not yet been held. */
+  /** True while a government has not yet been formed after the election. */
   upcoming?: boolean;
 };
 
@@ -93,7 +93,7 @@ export const ELECTION_CYCLES: ElectionCycle[] = [
     cycleEndIso: "2026-11-07",
     winnerFamily: null,
     winnerLabel: "TBC",
-    government: "Election not yet held",
+    government: "Pending coalition negotiations",
     upcoming: true,
   },
 ];

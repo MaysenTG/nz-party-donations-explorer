@@ -87,7 +87,7 @@ export function ElectionCycles({ cycles, filtersActive }: Props) {
                     </div>
                     <div>
                       <dt>Government</dt>
-                      <dd>Not yet formed</dd>
+                      <dd>{cycle.government}</dd>
                     </div>
                   </dl>
                 ) : (
